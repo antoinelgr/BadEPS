@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BadEPS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@700&display=swap');
+        
+        :root {
+            --brand-blue: #2563eb;
+            --brand-emerald: #10b981;
+        }
+
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono-custom { font-family: 'JetBrains Mono', monospace; }
+        
+        .active-tab { background-color: var(--brand-blue) !important; color: white !important; }
+        .active-tab-bilan { background-color: #059669 !important; color: white !important; }
+
+        .menu-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .menu-card:active {
+            transform: scale(0.97);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at top right, #f8fafc 0%, #ffffff 100%);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        .float-animation {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .racket-stringing {
+            stroke-dasharray: 2, 2;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 select-none">
+
+    <!-- PAGE : MENU PRINCIPAL -->
+    <div id="page-menu" class="flex flex-col min-h-screen hero-gradient p-8 justify-between items-center">
+        
+        <div class="w-full max-w-md flex justify-center items-center gap-4 mt-10 relative h-48">
+            <svg class="w-32 h-32 text-slate-400 -rotate-45 absolute left-4 opacity-40" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                <ellipse cx="50" cy="35" rx="25" ry="30" stroke-width="2.5"/>
+                <line x1="28" y1="20" x2="72" y2="20" class="racket-stringing" opacity="0.5"/>
+                <line x1="25" y1="30" x2="75" y2="30" class="racket-stringing" opacity="0.5"/>
+                <line x1="25" y1="40" x2="75" y2="40" class="racket-stringing" opacity="0.5"/>
+                <line x1="28" y1="50" x2="72" y2="50" class="racket-stringing" opacity="0.5"/>
+                <line x1="40" y1="7" x2="40" y2="63" class="racket-stringing" opacity="0.5"/>
+                <line x1="50" y1="5" x2="50" y2="65" class="racket-stringing" opacity="0.5"/>
+                <line x1="60" y1="7" x2="60" y2="63" class="racket-stringing" opacity="0.5"/>
+                <path d="M50 65 L50 95" stroke-width="3" stroke-linecap="round"/>
+                <rect x="47" y="85" width="6" height="12" rx="1" fill="currentColor"/>
+            </svg>
+            
+            <div class="float-animation z-10 bg-white p-6 rounded-full shadow-2xl shadow-blue-100 border border-slate-100">
+                <svg width="70" height="70" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 3L17 15H7L12 3Z" fill="#3b82f6" fill-opacity="0.1" stroke="#3b82f6" stroke-width="1"/>
+                    <path d="M9 15L7 5M12 15L12 3M15 15L17 5" stroke="#3b82f6" stroke-width="0.8" stroke-linecap="round"/>
+                    <path d="M7 15C7 15 7 21 12 21C17 21 17 15 17 15H7Z" fill="#1e293b" stroke="#1e293b" stroke-width="1"/>
+                    <path d="M7 16H17" stroke="white" stroke-width="0.5" opacity="0.3"/>
+                </svg>
+            </div>
+
+            <svg class="w-32 h-32 text-slate-400 rotate-12 absolute right-4 opacity-40" viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="10" y="10" width="80" height="100" rx="2"/>
+                <line x1="10" y1="60" x2="90" y2="60" stroke-width="2"/>
+                <line x1="10" y1="45" x2="90" y2="45" opacity="0.6"/>
+                <line x1="10" y1="75" x2="90" y2="75" opacity="0.6"/>
+                <line x1="50" y1="10" x2="50" y2="45" opacity="0.6"/>
+                <line x1="50" y1="75" x2="50" y2="110" opacity="0.6"/>
+                <line x1="18" y1="10" x2="18" y2="110" stroke-dasharray="2 2" opacity="0.4"/>
+                <line x1="82" y1="10" x2="82" y2="110" stroke-dasharray="2 2" opacity="0.4"/>
+            </svg>
+        </div>
+
+        <div class="text-center">
+            <h1 class="text-5xl font-extrabold tracking-tight text-slate-900">
+                Bad<span class="text-blue-600">EPS</span>
+            </h1>
+            <div class="h-1.5 w-16 bg-blue-600 mx-auto mt-3 rounded-full"></div>
+            <p class="mt-4 text-slate-400 text-sm font-bold uppercase tracking-widest">Performance & Analyse</p>
+        </div>
+
+        <div class="w-full max-w-sm flex flex-col gap-4 mb-16">
+            <button onclick="openApp('zones')" class="menu-card group relative bg-white border border-slate-200 p-6 rounded-[2.5rem] shadow-sm hover:shadow-xl hover:border-blue-200 flex items-center gap-5">
+                <div class="bg-blue-50 text-blue-600 p-4 rounded-2xl group-hover:bg-blue-600 group-hover:text-white transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
+                </div>
+                <div class="text-left">
+                    <span class="block font-extrabold text-xl text-slate-800">Zones Tactiques</span>
+                    <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Placement stratégique</span>
+                </div>
+                <svg class="ml-auto text-slate-200 group-hover:text-blue-500 transition-colors" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+
+            <button onclick="openApp('coups')" class="menu-card group relative bg-white border border-slate-200 p-6 rounded-[2.5rem] shadow-sm hover:shadow-xl hover:border-emerald-200 flex items-center gap-5">
+                <div class="bg-emerald-50 text-emerald-600 p-4 rounded-2xl group-hover:bg-emerald-600 group-hover:text-white transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21 7-3 3-2-2 3-3z"/><path d="m9 18 8-8"/><path d="m21 3-3 3"/><path d="m11 20-3 3-2-2 3-3z"/></svg>
+                </div>
+                <div class="text-left">
+                    <span class="block font-extrabold text-xl text-slate-800">Types de Coups</span>
+                    <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Efficacité technique</span>
+                </div>
+                <svg class="ml-auto text-slate-200 group-hover:text-emerald-500 transition-colors" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- PAGE : APPLICATION -->
+    <div id="page-app" class="hidden flex-col min-h-screen overflow-y-auto">
+        
+        <!-- HEADER -->
+        <header class="bg-white text-slate-900 p-3 shadow-sm sticky top-0 z-30 border-b border-slate-200">
+            <div class="flex items-center justify-between mb-4 px-1 gap-2">
+                <button onclick="navigateTo('page-menu')" class="flex items-center gap-2 px-3 py-2.5 bg-slate-100 rounded-xl text-slate-600 hover:bg-slate-200 active:scale-95 transition-all shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider hidden sm:inline">Accueil</span>
+                </button>
+                
+                <div class="flex-1 flex items-center justify-center">
+                    <div class="flex items-center gap-1 bg-slate-50 p-1 rounded-2xl border border-slate-200 shadow-inner">
+                        <div id="timer-display" class="flex items-center justify-center min-w-[90px] px-3 py-2 rounded-xl font-mono-custom text-xl bg-white border border-slate-200 text-blue-600">
+                            <span id="timer-text">03:00</span>
+                        </div>
+                        <button id="timer-toggle" class="p-2.5 rounded-xl bg-blue-600 active:scale-95 transition-all shadow-lg text-white">
+                            <svg id="play-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <button id="settings-btn" class="p-2.5 rounded-xl bg-slate-100 text-slate-600 active:scale-95 transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+            </div>
+
+            <nav class="flex gap-1 bg-slate-100 p-1 rounded-xl">
+                <button onclick="switchTab(1)" id="tab-1" class="flex-1 py-2 rounded-lg text-[10px] font-extrabold uppercase tracking-widest transition-all active-tab">Match 1</button>
+                <button onclick="switchTab(2)" id="tab-2" class="flex-1 py-2 rounded-lg text-[10px] font-extrabold uppercase tracking-widest transition-all text-slate-400">Match 2</button>
+                <button onclick="switchTab('stats')" id="tab-stats" class="flex-1 py-2 rounded-lg text-[10px] font-extrabold uppercase tracking-widest transition-all text-slate-400">Bilan</button>
+            </nav>
+        </header>
+
+        <!-- SETTINGS MODAL -->
+        <div id="settings-panel" class="hidden bg-slate-800 text-white p-4 flex flex-col gap-3">
+            <label class="text-xs font-bold uppercase text-slate-400 text-center">Durée du match</label>
+            <div class="flex gap-2">
+                <button onclick="setTimer(1)" class="flex-1 py-3 rounded-lg font-bold bg-slate-700">1'</button>
+                <button onclick="setTimer(2)" class="flex-1 py-3 rounded-lg font-bold bg-slate-700">2'</button>
+                <button onclick="setTimer(3)" class="flex-1 py-3 rounded-lg font-bold bg-blue-600">3'</button>
+                <button onclick="setTimer(5)" class="flex-1 py-3 rounded-lg font-bold bg-slate-700">5'</button>
+            </div>
+        </div>
+
+        <!-- STATS BANNER -->
+        <div class="p-2 bg-slate-100">
+            <div class="bg-white p-3 flex flex-col items-center rounded-2xl shadow-sm border border-slate-200">
+                <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">Score Estimé</span>
+                <span id="stat-score" class="text-4xl font-extrabold text-slate-900">0</span>
+            </div>
+            <div id="extra-stats" class="grid grid-cols-2 gap-2 mt-2">
+                <div class="bg-white p-2 flex flex-col items-center rounded-xl shadow-sm border border-slate-200 border-b-4 border-orange-500">
+                    <span class="text-[9px] font-bold text-slate-400 uppercase">Fautes Adv.</span>
+                    <span id="stat-faults" class="text-xl font-extrabold text-orange-600">0</span>
+                </div>
+                <div id="stat-efficiency-box" class="p-2 flex flex-col items-center rounded-xl shadow-sm border border-slate-200 bg-slate-900 text-white transition-all duration-500">
+                    <span id="stat-efficiency-label" class="text-[9px] font-bold opacity-60 uppercase">Efficacité %</span>
+                    <span id="stat-efficiency" class="text-xl font-extrabold">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PLAYER INFO -->
+        <div class="px-4 py-3 flex items-center gap-2 bg-white border-b border-slate-200 sticky top-[148px] z-20">
+            <div class="flex-1 flex items-center bg-slate-50 rounded-xl px-4 py-3 border border-slate-200 shadow-inner">
+                <svg class="text-slate-300 mr-2" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input type="text" id="player-name" placeholder="NOM DU JOUEUR..." class="bg-transparent border-none outline-none text-xs font-bold w-full uppercase text-slate-800 placeholder:text-slate-300">
+            </div>
+            <button onclick="undo()" class="p-3 bg-white shadow-sm rounded-xl border border-slate-200 active:bg-slate-50 transition-colors" title="Annuler dernier coup">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+            </button>
+        </div>
+
+        <!-- VUE : ZONES -->
+        <main id="view-zones" class="hidden flex-1 flex flex-col">
+            <div class="px-4 py-3 flex gap-2">
+                <button onclick="addFault()" class="flex-1 bg-orange-500 text-white py-4 rounded-2xl font-extrabold uppercase shadow-lg active:scale-95 border-b-4 border-orange-700">
+                    Point Faute Adverse (+1)
+                </button>
+            </div>
+            <div class="flex-1 px-4 pb-4 flex flex-col items-center justify-center">
+                <div class="relative w-full max-w-xs aspect-[3/4.5] bg-emerald-700 border-[6px] border-white shadow-2xl flex flex-col rounded-sm overflow-hidden mb-4">
+                    <div class="absolute inset-0 pointer-events-none">
+                        <div class="absolute left-0 top-0 w-[8%] h-full border-r border-white/40"></div>
+                        <div class="absolute right-0 top-0 w-[8%] h-full border-l border-white/40"></div>
+                        <div class="absolute left-0 top-[35%] w-full h-0.5 bg-white/40"></div>
+                        <div class="absolute left-1/2 top-0 w-0.5 h-[35%] bg-white/40"></div>
+                    </div>
+                    
+                    <button onclick="addPoint('arriere')" class="relative flex-[1.4] w-full flex flex-col items-center justify-center border-b border-white/20 active:bg-white/10 transition-colors group">
+                        <span class="text-white/30 group-hover:text-white/90 text-4xl font-extrabold tracking-tighter transition-colors">ARRIÈRE</span>
+                        <div class="absolute top-4 right-4 w-12 h-12 flex items-center justify-center rounded-2xl text-white font-extrabold border-2 border-white/40 text-2xl bg-slate-900/40 backdrop-blur-md" id="count-arriere">0</div>
+                    </button>
+                    <button onclick="addPoint('centre')" class="relative flex-1 w-full flex flex-col items-center justify-center border-b border-white/20 active:bg-white/10 transition-colors group">
+                        <span class="text-white/30 group-hover:text-white/90 text-3xl font-extrabold tracking-tighter transition-colors">CENTRE</span>
+                        <div class="absolute top-4 right-4 w-12 h-12 flex items-center justify-center rounded-2xl text-white font-extrabold border-2 border-white/40 text-2xl bg-slate-900/40 backdrop-blur-md" id="count-centre">0</div>
+                    </button>
+                    <button onclick="addPoint('avant')" class="relative flex-1 w-full flex flex-col items-center justify-center active:bg-white/10 transition-colors group">
+                        <span class="text-white/30 group-hover:text-white/90 text-4xl font-extrabold tracking-tighter transition-colors">AVANT</span>
+                        <div class="absolute top-4 right-4 w-12 h-12 flex items-center justify-center rounded-2xl text-white font-extrabold border-2 border-white/40 text-2xl bg-slate-900/40 backdrop-blur-md" id="count-avant">0</div>
+                    </button>
+                </div>
+                
+                <button onclick="resetCurrentMatch()" class="w-full max-w-xs py-3 px-4 bg-white border border-red-100 text-red-500 rounded-2xl font-bold text-xs uppercase tracking-widest shadow-sm active:bg-red-50 flex items-center justify-center gap-2 mb-8">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    Réinitialiser le Match
+                </button>
+            </div>
+        </main>
+
+        <!-- VUE : COUPS -->
+        <main id="view-coups" class="hidden flex-1 flex flex-col p-6 gap-4">
+            <div class="grid grid-cols-2 gap-4 flex-1">
+                <button onclick="addPoint('smash')" class="aspect-square bg-blue-600 text-white rounded-[3rem] flex flex-col items-center justify-center gap-1 shadow-lg active:scale-95 border-b-8 border-blue-800 relative">
+                    <span class="text-3xl">💥</span>
+                    <span class="font-extrabold uppercase text-[9px] tracking-widest opacity-70">Smash</span>
+                    <span id="count-smash" class="bg-white/10 px-4 py-0.5 rounded-full text-xl font-extrabold">0</span>
+                    <span id="perc-smash" class="text-4xl font-black mt-1 tracking-tighter">0%</span>
+                </button>
+                <button onclick="addPoint('amorti')" class="aspect-square bg-emerald-500 text-white rounded-[3rem] flex flex-col items-center justify-center gap-1 shadow-lg active:scale-95 border-b-8 border-emerald-700 relative">
+                    <span class="text-3xl">💧</span>
+                    <span class="font-extrabold uppercase text-[9px] tracking-widest opacity-70">Amorti</span>
+                    <span id="count-amorti" class="bg-white/10 px-4 py-0.5 rounded-full text-xl font-extrabold">0</span>
+                    <span id="perc-amorti" class="text-4xl font-black mt-1 tracking-tighter">0%</span>
+                </button>
+                <button onclick="addPoint('degagement')" class="aspect-square bg-indigo-600 text-white rounded-[3rem] flex flex-col items-center justify-center gap-1 shadow-lg active:scale-95 border-b-8 border-indigo-800 relative">
+                    <span class="text-3xl">🚀</span>
+                    <span class="font-extrabold uppercase text-[9px] tracking-widest opacity-70">Dégagé</span>
+                    <span id="count-degagement" class="bg-white/10 px-4 py-0.5 rounded-full text-xl font-extrabold">0</span>
+                    <span id="perc-degagement" class="text-4xl font-black mt-1 tracking-tighter">0%</span>
+                </button>
+                <button onclick="addFault()" class="aspect-square bg-orange-500 text-white rounded-[3rem] flex flex-col items-center justify-center gap-1 shadow-lg active:scale-95 border-b-8 border-orange-700 relative">
+                    <span class="text-3xl">⚠️</span>
+                    <span class="font-extrabold uppercase text-[9px] tracking-widest opacity-70">Faute Adv.</span>
+                    <span id="count-faults-coups" class="bg-white/10 px-4 py-0.5 rounded-full text-xl font-extrabold">0</span>
+                </button>
+            </div>
+            
+            <button onclick="resetCurrentMatch()" class="w-full py-4 bg-white border border-red-100 text-red-500 rounded-3xl font-bold text-xs uppercase tracking-widest shadow-sm active:bg-red-50 flex items-center justify-center gap-2 mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                Réinitialiser les données
+            </button>
+        </main>
+
+        <!-- VUE : BILAN -->
+        <main id="bilan-view" class="hidden flex-1 p-4 flex flex-col gap-4">
+            <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-200">
+                <h3 class="text-xs font-extrabold uppercase text-slate-400 mb-6 tracking-[0.2em] text-center">Progression du volume</h3>
+                <div class="h-64">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </div>
+            <div id="progression-cards" class="flex flex-col gap-2"></div>
+            <button onclick="navigateTo('page-menu')" class="w-full bg-slate-900 text-white py-5 rounded-[2rem] font-extrabold uppercase shadow-xl active:scale-95 flex items-center justify-center gap-3 mt-4 mb-10">
+                Quitter la session
+            </button>
+        </main>
+
+        <footer class="bg-white text-slate-400 text-[10px] p-4 flex justify-center font-bold uppercase tracking-widest border-t border-slate-100 mt-auto sticky bottom-0 z-30">
+            <span id="app-mode-label">Zones Tactiques</span> &nbsp;•&nbsp; <span id="footer-tab">Match 1</span>
+        </footer>
+    </div>
+
+    <script>
+        let activeMode = 'zones'; 
+        let currentTab = 1;
+        let matchData = {
+            1: { name: '', stats: { avant: 0, centre: 0, arriere: 0, smash: 0, amorti: 0, degagement: 0 }, faults: 0, history: [] },
+            2: { name: '', stats: { avant: 0, centre: 0, arriere: 0, smash: 0, amorti: 0, degagement: 0 }, faults: 0, history: [] }
+        };
+        let timerSeconds = 180, timeLeft = 180, timerInterval = null, myChart = null;
+
+        function navigateTo(p) {
+            document.querySelectorAll('body > div').forEach(d => d.classList.add('hidden'));
+            document.getElementById(p).classList.remove('hidden');
+            if(p === 'page-menu') stopTimer();
+        }
+
+        function openApp(m) {
+            activeMode = m;
+            document.getElementById('app-mode-label').textContent = m === 'zones' ? 'Zones Tactiques' : 'Technique Coups';
+            document.getElementById('extra-stats').classList.toggle('hidden', m === 'coups');
+            navigateTo('page-app');
+            updateUI();
+        }
+
+        function updateUI() {
+            if (currentTab === 'stats') {
+                document.getElementById('view-zones').classList.add('hidden');
+                document.getElementById('view-coups').classList.add('hidden');
+                document.getElementById('bilan-view').classList.remove('hidden');
+                renderBilan();
+                return;
+            }
+            document.getElementById('bilan-view').classList.add('hidden');
+            document.getElementById('view-zones').classList.toggle('hidden', activeMode !== 'zones');
+            document.getElementById('view-coups').classList.toggle('hidden', activeMode !== 'coups');
+
+            const d = matchData[currentTab];
+            document.getElementById('player-name').value = d.name || '';
+            document.getElementById('footer-tab').textContent = 'Match ' + currentTab;
+            document.getElementById('stat-score').textContent = calculateScore(d);
+            
+            if (activeMode === 'zones') {
+                document.getElementById('stat-faults').textContent = d.faults;
+                const eff = calculateEfficiency(d);
+                document.getElementById('stat-efficiency').textContent = eff + '%';
+                document.getElementById('stat-efficiency-box').className = `p-2 flex flex-col items-center rounded-xl shadow-sm border border-slate-200 ${eff >= 60 ? 'bg-emerald-600' : 'bg-slate-900'} text-white transition-all`;
+                document.getElementById('count-avant').textContent = d.stats.avant;
+                document.getElementById('count-centre').textContent = d.stats.centre;
+                document.getElementById('count-arriere').textContent = d.stats.arriere;
+            } else {
+                document.getElementById('count-smash').textContent = d.stats.smash;
+                document.getElementById('count-amorti').textContent = d.stats.amorti;
+                document.getElementById('count-degagement').textContent = d.stats.degagement;
+                document.getElementById('count-faults-coups').textContent = d.faults;
+                const total = d.stats.smash + d.stats.amorti + d.stats.degagement;
+                const getP = (v) => total === 0 ? 0 : Math.round((v/total)*100);
+                document.getElementById('perc-smash').textContent = getP(d.stats.smash) + '%';
+                document.getElementById('perc-amorti').textContent = getP(d.stats.amorti) + '%';
+                document.getElementById('perc-degagement').textContent = getP(d.stats.degagement) + '%';
+            }
+        }
+
+        function calculateScore(m) {
+            return activeMode === 'zones' ? (m.stats.avant * 3 + m.stats.centre + m.stats.arriere * 3 + m.faults) : (m.stats.smash + m.stats.amorti + m.stats.degagement + m.faults);
+        }
+
+        function calculateEfficiency(m) {
+            const t = m.stats.avant + m.stats.centre + m.stats.arriere;
+            return t === 0 ? 0 : Math.round(((m.stats.avant + m.stats.arriere) / t) * 100);
+        }
+
+        function switchTab(t) {
+            currentTab = t;
+            ['1', '2', 'stats'].forEach(id => {
+                const b = document.getElementById('tab-' + id);
+                b?.classList.remove('active-tab', 'active-tab-bilan');
+                b?.classList.add('text-slate-400');
+            });
+            const active = document.getElementById('tab-' + t);
+            active?.classList.add(t === 'stats' ? 'active-tab-bilan' : 'active-tab');
+            active?.classList.remove('text-slate-400');
+            updateUI();
+        }
+
+        function addPoint(k) { matchData[currentTab].stats[k]++; matchData[currentTab].history.push({t: 's', k: k}); updateUI(); }
+        function addFault() { matchData[currentTab].faults++; matchData[currentTab].history.push({t: 'f'}); updateUI(); }
+        function undo() {
+            const h = matchData[currentTab].history;
+            if (h.length === 0) return;
+            const l = h.pop();
+            if (l.t === 's') matchData[currentTab].stats[l.k]--; else matchData[currentTab].faults--;
+            updateUI();
+        }
+
+        function resetCurrentMatch() {
+            if (confirm(`Réinitialiser le Match ${currentTab} ?`)) {
+                matchData[currentTab].stats = { avant: 0, centre: 0, arriere: 0, smash: 0, amorti: 0, degagement: 0 };
+                matchData[currentTab].faults = 0;
+                matchData[currentTab].history = [];
+                updateUI();
+            }
+        }
+
+        function setTimer(m) { timerSeconds = m * 60; timeLeft = timerSeconds; stopTimer(); updateTimerDisplay(); }
+        function updateTimerDisplay() {
+            const m = Math.floor(timeLeft / 60), s = timeLeft % 60;
+            document.getElementById('timer-text').textContent = `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+        }
+        function toggleTimer() { if (timerInterval) stopTimer(); else startTimer(); }
+        function startTimer() {
+            document.getElementById('play-icon').innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+            timerInterval = setInterval(() => { timeLeft--; updateTimerDisplay(); if(timeLeft <= 0) stopTimer(); }, 1000);
+        }
+        function stopTimer() {
+            clearInterval(timerInterval); timerInterval = null;
+            document.getElementById('play-icon').innerHTML = '<path d="M8 5v14l11-7z"/>';
+        }
+
+        function renderBilan() {
+            const m1 = matchData[1], m2 = matchData[2];
+            const ctx = document.getElementById('comparisonChart').getContext('2d');
+            if (myChart) myChart.destroy();
+            const keys = activeMode === 'zones' ? ['avant', 'centre', 'arriere'] : ['smash', 'amorti', 'degagement'];
+            myChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: activeMode === 'zones' ? ['Avant', 'Centre', 'Arrière'] : ['Smash', 'Amorti', 'Dégagement'],
+                    datasets: [
+                        { label: 'M1', data: keys.map(k => m1.stats[k]), backgroundColor: '#e2e8f0' },
+                        { label: 'M2', data: keys.map(k => m2.stats[k]), backgroundColor: '#2563eb' }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        }
+
+        document.getElementById('timer-toggle').addEventListener('click', toggleTimer);
+        document.getElementById('settings-btn').addEventListener('click', () => document.getElementById('settings-panel').classList.toggle('hidden'));
+        document.getElementById('player-name').addEventListener('input', (e) => matchData[currentTab].name = e.target.value);
+        updateUI();
+    </script>
+</body>
+</html>
